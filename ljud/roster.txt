@@ -1,0 +1,31 @@
+Lyssna och hoppa till rätt ruta!
+Hoppa till ettan
+Hoppa till tvåan
+Hoppa till trean
+Hoppa till fyran
+Hoppa till femman
+Hoppa till sexan
+Hoppa till sjuan
+Hoppa till åttan
+Hoppa till nian
+Hoppa till tian
+Hoppa till tvåan, sedan femman
+Hoppa till fyran, sedan åttan
+Precis!
+Inte den. Leta vidare.
+Här är den!
+Och sedan?
+Bra hoppat!
+Nu hoppar vi fritt!
+Bra jobbat!
+En gång till!
+ettan
+tvåan
+trean
+fyran
+femman
+sexan
+sjuan
+åttan
+nian
+tian

@@ -1,0 +1,16 @@
+{
+  "name": "Hoppa hage",
+  "short_name": "Hoppa hage",
+  "description": "Kotten säger ett tal och barnet hoppar till rutan — hoppa hage för barn 4–7 år.",
+  "lang": "sv",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#6d7885",
+  "theme_color": "#6d7885",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
