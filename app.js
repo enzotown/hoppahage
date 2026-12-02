@@ -129,7 +129,8 @@ function layout() {
     s: si
   }));
   LAY.kWidth = s * 0.71;           // Kotten är 0,62 rutor hög
-  LAY.speaker = { x: Math.max(40, W * 0.075), y: topPad * 0.52, r: Math.max(27, Math.min(s * 0.46, 40)) };
+  const spR = Math.max(27, Math.min(s * 0.46, 40));
+  LAY.speaker = { x: Math.max(84 + spR, W * 0.075), y: topPad * 0.52, r: spR };   // till höger om Kottens hörn (80 × 80)
   LAY.stars = { x: W - Math.max(26, W * 0.045), y: topPad * 0.52, r: Math.max(11, Math.min(s * 0.20, 18)) };
   if (G.mode === 'intro') LAY.startBtn = null;
   if (G.hop) { G.hop.from = sqCenter(G.hop.fromN); G.hop.to = sqCenter(G.hop.toN); }
