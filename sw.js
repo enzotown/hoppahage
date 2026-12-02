@@ -1,5 +1,5 @@
 /* Hoppa hage — offline efter första besöket. */
-const CACHE = 'kotten-hoppahage-v1';
+const CACHE = 'kotten-hoppahage-v2';
 const ASSETS = [
   "index.html", "app.js", "kotten.js", "sma-ljud.js", "larare.html",
   "manifest.webmanifest", "icon-180.png",
