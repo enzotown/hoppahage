@@ -1,7 +1,7 @@
 /* Hoppa hage — offline efter första besöket. */
-const CACHE = 'kotten-hoppahage-v4';
+const CACHE = 'kotten-hoppahage-v5';
 const ASSETS = [
-  "index.html", "app.js", "kotten.js", "sma-ljud.js", "larare.html",
+  "index.html", "app.js", "kotten.js", "kotten/hej-utan.svg", "sma-ljud.js", "larare.html",
   "manifest.webmanifest", "icon-180.png",
   "ljud/lines.js", "ljud/rosten.js"
 ].concat(Array.from({ length: 31 }, (_, i) => 'ljud/hoppahage-' + String(i + 1).padStart(2, '0') + '.mp3'));
