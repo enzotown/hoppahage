@@ -3,6 +3,9 @@
    Ingen förlust: fel ruta vickar vänligt, lyser efter två försök och rundan kan alltid spelas klart. */
 'use strict';
 
+// Skolappar's snippet (kotten.js from skolappar.org): rounds for a teacher's class mode
+const report = (name, value) => window.skolappar?.event(name, value);
+
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -54,6 +57,7 @@ const G = {
   at: 1,                // rutan Kotten står i
   hop: null, landT: 0, shake: null,
   stars: 0, misses: 0, hint: false, lock: false,
+  forsta: 0, felNu: false,   // sentences hopped without a wrong square (for the round's result)
   wait: 0, said1: false, said2: false,
   t: 0, festHops: 0, msg: '', msgT: 0,
   queue: [], confetti: []
@@ -152,7 +156,7 @@ function startRound(r) {
   G.round = r;
   G.step = 0;
   G.target = ROUNDS[r].nums[0];
-  G.misses = 0; G.hint = false; G.lock = false;
+  G.misses = 0; G.hint = false; G.lock = false; G.felNu = false;
   G.wait = 0; G.said1 = false; G.said2 = false;
   G.hop = null; G.shake = null;
   G.msg = ROUNDS[r].say; G.msgT = 3.2;
@@ -162,7 +166,8 @@ function startRound(r) {
 function startGame() {
   G.mode = 'spel';
   G.stars = 0; G.festHops = 0; G.confetti = [];
-  G.at = 1; G.queue = [];
+  G.at = 1; G.queue = []; G.forsta = 0;
+  report('round_start');   // a round = one game of the six sentences
   startRound(0);
 }
 
@@ -206,6 +211,8 @@ function tryHop(n) {
       } else {
         G.stars = Math.min(6, G.stars + 1);
         G.lock = true;
+        if (!G.felNu) G.forsta++;
+        if (G.round >= ROUNDS.length - 1) report('round_done', Math.round(100 * G.forsta / ROUNDS.length));
         G.msg = 'Bra hoppat!'; G.msgT = 2.4;
         say('Bra hoppat!');
         festLjud();
@@ -223,6 +230,8 @@ function tryHop(n) {
   knuff();
   G.shake = { n: n, t: 0.45 };
   G.misses++;
+  G.felNu = true;
+  report('hint');
   G.wait = 0; G.said1 = false; G.said2 = false;
   if (G.misses >= 2) {
     if (!G.hint) {
@@ -278,10 +287,10 @@ function update(dt) {
     const par = ROUNDS[G.round].nums.length > 1 && G.step === 1;
     if (par) {
       if (G.wait > 4.5 && !G.said1) { G.said1 = true; say('Och sedan?'); }
-      if (G.wait > 8.5 && !G.said2) { G.said2 = true; G.hint = true; say(TALSAG[G.target]); }
+      if (G.wait > 8.5 && !G.said2) { G.said2 = true; G.hint = true; report('hint'); say(TALSAG[G.target]); }
     } else {
       if (G.wait > 7 && !G.said1) { G.said1 = true; say(ROUNDS[G.round].say); }
-      if (G.wait > 13 && !G.said2) { G.said2 = true; G.hint = true; say('Här är den!'); }
+      if (G.wait > 13 && !G.said2) { G.said2 = true; G.hint = true; report('hint'); say('Här är den!'); }
     }
   }
 
